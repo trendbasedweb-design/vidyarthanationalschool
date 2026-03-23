@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Modern School - Maroon Theme</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for New Modern Theme */
+        :root {
+            --m-deep: #4A0000;    /* Deep, Rich Maroon */
+            --m-main: #800000;    /* Classic Maroon */
+            --m-vibrant: #A52A2A; /* Vibrant Maroon for interaction */
+            --m-soft: #FDF9F9;    /* Very subtle Maroon tint for backgrounds */
+            --white: #FFFFFF;
+            --off-white: #F8F9FA; /* Neutral light grey */
+            --text-dark: #2D1414; /* Deep maroon tinted text */
+            --text-sub: #665252;
+            --shadow-soft: 0 10px 40px rgba(74, 0, 0, 0.08); /* Luxury Soft Shadow */
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Smooth & Snappy */
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            outline: none;
+        }
+
+        body { 
+            font-family: 'Noto Sans Sinhala', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: var(--off-white); 
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        
+        /* Modern Minimal Header */
+        header { 
+            background: var(--white);
+            color: var(--m-main); 
+            padding: 30px 20px 70px 20px; /* Space for the floating nav below */
+            text-align: center; 
+            position: relative;
+        }
+        header img { 
+            width: 80px; 
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        header img:hover { transform: scale(1.1) rotate(5deg); } /* Little interactive fun */
+        
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: var(--text-sub); 
+            font-weight: 400;
+        }
+
+        /* Floating Island Navigation (High Modern Look) */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            margin-top: -35px; /* Pulls it up onto the header border */
+            margin-bottom: 25px; /* Fixed spacing issue */
+            padding: 0 15px;
+        }
+        nav { 
+            background: rgba(128, 0, 0, 0.95); /* Semi-transparent Maroon */
+            backdrop-filter: blur(15px); /* Strong blur effect */
+            display: flex; 
+            overflow-x: auto; 
+            white-space: nowrap; 
+            padding: 10px 15px; 
+            border-radius: 50px; /* Fully rounded 'island' */
+            box-shadow: 0 15px 35px rgba(128, 0, 0, 0.2); /* Soft Maroon Glow */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav::-webkit-scrollbar { display: none; }
+        
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            padding: 8px 18px; 
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            border-radius: 25px;
+            margin: 0 2px;
+        }
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.15); 
+            transform: translateY(-2px);
+        }
+
+        /* Modernized Notice Ticker */
+        .notice-board { 
+            background: var(--m-main); 
+            color: var(--white); 
+            padding: 12px; 
+            font-weight: 600; 
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid var(--white);
+        }
+        .notice-label {
+            background: var(--white);
+            color: var(--m-main);
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .notice-board marquee { margin: 0; padding: 0; }
+
+        /* Dynamic Hero Section with Wave & YOUR School Image */
+        .hero { 
+            /* ✨ මෙතන තමයි ඔබේ පින්තූරය ඇතුළත් කරලා තියෙන්නේ ✨ */
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(74, 0, 0, 0.5)), 
+                        url('https://i.postimg.cc/Z5WwcD3V/IMG-20260322-211045.jpg') 
+                        no-repeat center center/cover; 
+            height: 400px; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            color: var(--white); 
+            text-align: center;
+            position: relative;
+            margin-top: -1px; /* Remove gaps */
+        }
+        .hero-content {
+            z-index: 10;
+            padding: 0 20px;
+        }
+        .hero h2 {
+            font-family: 'Playfair Display', serif; /* English Elegant Font */
+            font-size: 42px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        .hero h2.sinhala { font-family: 'Noto Sans Sinhala', sans-serif; font-size: 30px; margin-bottom: 20px;}
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--white);
+            color: var(--m-main);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(128, 0, 0, 0.4);
+        }
+        
+        /* Modern Wave Separator */
+        .wave-container {
+            position: absolute;
+            bottom: -1px;
+            width: 100%;
+            height: 80px;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+            z-index: 5;
+        }
+        .wave-container svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+        .wave-container .shape-fill { fill: var(--off-white); }
+
+        /* Main Content Container */
+        .container { 
+            padding: 40px 20px; 
+            background-color: var(--off-white);
+        }
+        
+        /* New Neumorphic Cards */
+        .card { 
+            background: var(--white); 
+            padding: 30px; 
+            margin-bottom: 25px; 
+            border-radius: 20px; /* Softer Corners */
+            box-shadow: var(--shadow-soft); 
+            transition: var(--transition);
+            border: 1px solid rgba(128, 0, 0, 0.03); /* Subtle Maroon Frame */
+            position: relative;
+        }
+        
+        /* Interactive Highlight on Hover */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(128, 0, 0, 0.12);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 0;
+            width: 6px; height: 30px;
+            background: var(--m-main);
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .card h2 {
+            color: var(--m-main); 
+            margin: 0 0 15px 0;
+            font-size: 20px;
+            font-weight: 700;
+            padding-left: 15px; /* Space from the sidebar marker */
+        }
+        .card p, .card li {
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 400;
+        }
+        .card ul { padding-left: 35px; margin-top: 15px; }
+        .card li { margin-bottom: 10px; position: relative; }
+        
+        /* New Footer with Wave Top */
+        footer { 
+            background: var(--m-deep); 
+            color: rgba(255, 255, 255, 0.8); 
+            text-align: center; 
+            padding: 50px 20px; 
+            margin-top: 30px; 
+            font-size: 12px;
+            position: relative;
+        }
+        .footer-wave {
+            position: absolute;
+            top: -1px; left: 0;
+            width: 100%; height: 50px;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .footer-wave svg {
+            position: relative; display: block;
+            width: calc(100% + 1.3px); height: 50px;
+        }
+        .footer-wave .shape-fill { fill: var(--off-white); }
+
+        footer p { margin: 5px 0; }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://via.placeholder.com/80/ffffff/800000?text=LOGO" alt="School Logo">
+        <h1>ඔබේ පාසලේ නම</h1>
+        <p>දැනුමයි ගුණයයි - අපේ උරුමයි</p>
+    </header>
+    
+    <div class="nav-container">
+        <nav>
+            <a href="#">මුල් පිටුව</a>
+            <a href="#">අප ගැන</a>
+            <a href="#">අධ්‍යාපන</a>
+            <a href="#">පුවත්</a>
+            <a href="#">ගැලරිය</a>
+            <a href="#">සම්බන්ධ වන්න</a>
+        </nav>
+    </div>
+
+    <div class="notice-board">
+        <span class="notice-label">නිවේදනය</span>
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            2026 වර්ෂය සඳහා නවක සිසුන් ඇතුලත් කිරීමේ අයදුම්පත් කැඳවීම දැන් ආරම්භ කර ඇත. අයදුම්පත් බාගත කරගැනීමට පුවත් පිටුවට පිවිසෙන්න.
+        </marquee>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2 class="sinhala">අනාගත ලෝකයට<br>දැනුමින් සන්නද්ධ දරුවෙක්</h2>
+            <a href="#" class="cta-button">වැඩි විස්තර</a>
+        </div>
+        <div class="wave-container">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>විදුහල්පතිතුමාගේ අභිවාදනය</h2>
+            <p>දශක පහකට අධික කීර්තිමත් ඉතිහාසයක් ඇති අප පාසල, කලාපයේ ප්‍රමුඛතම අධ්‍යාපන ආයතනයක් ලෙස හැඳින්වීමට ලැබීම මාගේ නිහතමානී ආඩම්බරයයි. නවීන තාක්ෂණය හා මුසු වූ අධ්‍යාපන ක්‍රමවේදයක් හරහා, ගෝලීය අභියෝගයන්ට මුහුණ දිය හැකි පූර්ණ පෞරුෂයකින් හෙබි දරුවෙකු බිහි කිරීම අපගේ ඒකායන අරමුණයි.</p>
+        </div>
+        
+        <div class="card">
+            <h2>පුවත් සහ සිදුවීම්</h2>
+            <ul>
+                <li>2025 සමස්ත ලංකා නාට්‍ය තරඟාවලියේ ප්‍රථම ස්ථානය අප පාසලට.</li>
+                <li>නව විද්‍යාගාර සංකීර්ණය ලබන මස විවෘත වේ.</li>
+                <li>කලාපීය ක්‍රීඩා උත්සවයේ ශූරතාවය දිනා ගැනීමට අපගේ ක්‍රීඩකයින් සමත් විය.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+        <span class="footer-logo">YOUR SCHOOL NAME</span>
+        <p>© 2026 ඔබේ පාසල. සියලුම හිමිකම් ඇවිරිණි.</p>
+        <p>පාසල් මාවත, නගරය | 011-2223344 | info@school.lk</p>
+    </footer>
+
+</body>
+</html>
